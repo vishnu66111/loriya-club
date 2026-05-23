@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Product — Loriya Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+<div id="announce">FREE WORLDWIDE SHIPPING ON ORDERS OVER $250<button id="announce-close">×</button></div>
+
+<nav>
+  <div class="nav-left"><button class="shop-trigger" id="shop-trigger">Shop ▾</button></div>
+  <a href="loriya_club_clo.html" class="nav-logo">LORIYA CLUB</a>
+  <div class="nav-right">
+    <a href="wishlist.html" class="nav-icon-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg><span>Wishlist</span><span class="badge-count" id="wishlist-count">0</span></a>
+    <a href="account.html" class="nav-icon-btn"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span id="account-label">Account</span></a>
+    <button class="nav-icon-btn" onclick="openCart()"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span>Bag</span><span class="cart-count badge-count" id="cart-count">0</span></button>
+  </div>
+</nav>
+
+<div class="mega-menu" id="mega-menu">
+  <div class="mega-col"><h4>Shop</h4><a href="category.html?cat=all">All</a><a href="category.html?cat=tops">Tops</a><a href="category.html?cat=bottoms">Bottoms</a></div>
+  <div class="mega-col"><h4>Tops</h4><a href="category.html?cat=shirts">Shirts</a><a href="category.html?cat=hoodies">Hoodies</a><a href="category.html?cat=tshirts">T-Shirts</a></div>
+  <div class="mega-col"><h4>Bottoms</h4><a href="category.html?cat=trousers">Trousers</a><a href="category.html?cat=jeans">Jeans</a><a href="category.html?cat=shorts">Shorts</a></div>
+  <div class="mega-col"><h4>More</h4><a href="category.html?cat=jackets">Jackets</a><a href="category.html?cat=caps">Caps</a></div>
+  <div class="mega-col"><h4>Account</h4><a href="wishlist.html">Wishlist</a><a href="account.html">My Account</a></div>
+  <div class="mega-featured"><span>SS26</span><strong>Owners Collection</strong><a class="mega-btn" href="category.html?cat=shirts">Shop Shirts</a></div>
+</div>
+
+<div class="cart-overlay" id="cart-overlay" onclick="overlayClick(event)">
+  <div class="cart-sidebar" onclick="event.stopPropagation()">
+    <div class="cart-header"><h3>Your Bag (<span id="cart-count-2">0</span>)</h3><button class="cart-close" onclick="closeCart()">×</button></div>
+    <div class="cart-body"><div class="cart-empty" id="cart-empty">Your bag is empty.</div><div class="cart-items" id="cart-items"></div></div>
+    <div class="cart-footer"><div class="cart-total"><span>Total</span><span id="cart-total">$0</span></div><button class="checkout-btn" onclick="goCheckout()">Proceed to Checkout</button></div>
+  </div>
+</div>
+
+<main class="page-main" id="product-page">
+  <p class="breadcrumb"><a href="loriya_club_clo.html">Home</a> / <a href="#" id="bc-cat">Category</a> / <span id="bc-name">Product</span></p>
+  <div class="product-detail">
+    <div class="pd-gallery" id="pd-gallery">🧥</div>
+    <div class="pd-info">
+      <p class="pd-eyebrow" id="pd-collection"></p>
+      <h1 class="pd-name" id="pd-name"></h1>
+      <p class="pd-price" id="pd-price"></p>
+      <p class="pd-label">Colour — <span id="selected-colour" style="text-transform:none;font-weight:400;color:var(--black)"></span></p>
+      <div class="colour-swatches" id="colour-swatches"></div>
+      <p class="pd-label">Size</p>
+      <div class="size-grid" id="size-grid"></div>
+      <div class="pd-actions">
+        <button class="btn-primary" id="add-to-cart-btn">Add to Bag</button>
+        <button class="btn-secondary wishlist-btn" id="wishlist-btn">♡ Save to Wishlist</button>
+      </div>
+      <p class="pd-desc" id="pd-desc"></p>
+      <div class="accordion">
+        <div class="accordion-item">
+          <button class="accordion-trigger" onclick="toggleAcc(this)"><span>Materials & Care</span><span class="plus">+</span></button>
+          <div class="accordion-body" id="acc-materials"></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" onclick="toggleAcc(this)"><span>Size & Fit</span><span class="plus">+</span></button>
+          <div class="accordion-body" id="acc-fit"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section class="related-section">
+    <h2>You May Also Like</h2>
+    <div class="product-grid" id="related-grid"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-bottom" style="margin:0;padding:24px 60px;border:none;"><span>© 2026 Loriya Club</span></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/products.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+<script>
+let product, selectedSize, selectedColour;
+
+function toggleAcc(t) {
+  t.classList.toggle('open');
+  t.nextElementSibling.classList.toggle('open');
+}
+
+function selectColour(el, name) {
+  document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  selectedColour = name;
+  document.getElementById('selected-colour').textContent = name;
+}
+
+function selectSize(el, size) {
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  selectedSize = size;
+}
+
+function updateWishlistBtn() {
+  const btn = document.getElementById('wishlist-btn');
+  const on = Store.isWishlisted(product.id);
+  btn.classList.toggle('active', on);
+  btn.innerHTML = (on ? '♥' : '♡') + ' ' + (on ? 'Saved to Wishlist' : 'Save to Wishlist');
+}
+
+document.getElementById('wishlist-btn').addEventListener('click', () => {
+  Store.toggleWishlist(product.id);
+  updateWishlistBtn();
+  updateCartUI();
+});
+
+document.getElementById('add-to-cart-btn').addEventListener('click', () => {
+  if (!selectedSize) {
+    const btn = document.getElementById('add-to-cart-btn');
+    const orig = btn.textContent;
+    btn.textContent = 'Please select a size';
+    setTimeout(() => btn.textContent = orig, 1800);
+    return;
+  }
+  Store.addToCart({
+    productId: product.id, name: product.name, price: product.price,
+    size: selectedSize, colour: selectedColour, emoji: product.emoji
+  });
+  updateCartUI();
+  openCart();
+});
+
+ProductsReady.then(() => {
+const id = new URLSearchParams(location.search).get('id');
+product = getProduct(id);
+
+if (!product) {
+  document.getElementById('product-page').innerHTML =
+    '<div class="empty-state"><h2>Product not found</h2><a href="category.html?cat=all" class="btn-primary" style="display:inline-block;width:auto;margin-top:20px;padding:14px 28px">Back to Shop</a></div>';
+} else {
+  document.title = product.name + ' — Loriya Club';
+  const catLabel = CATEGORY_LABELS[product.category] || product.category;
+  document.getElementById('bc-cat').textContent = catLabel;
+  document.getElementById('bc-cat').href = 'category.html?cat=' + product.category;
+  document.getElementById('bc-name').textContent = product.name;
+  document.getElementById('pd-gallery').textContent = product.emoji;
+  document.getElementById('pd-collection').textContent = product.collection;
+  document.getElementById('pd-name').textContent = product.name;
+  document.getElementById('pd-price').textContent = '$' + product.price;
+  document.getElementById('pd-desc').textContent = product.desc;
+  document.getElementById('acc-materials').textContent = product.materials;
+  document.getElementById('acc-fit').textContent = product.fit;
+  selectedColour = product.colours[0].name;
+  document.getElementById('selected-colour').textContent = selectedColour;
+  document.getElementById('colour-swatches').innerHTML = product.colours.map((c, i) =>
+    `<div class="swatch ${i === 0 ? 'active' : ''}" style="background:${c.hex}" title="${c.name}" onclick="selectColour(this,'${c.name.replace(/'/g, "\\'")}')"></div>`
+  ).join('');
+  document.getElementById('size-grid').innerHTML = product.sizes.map(s =>
+    `<button class="size-btn ${product.unavailable.includes(s) ? 'unavailable' : ''}" onclick="selectSize(this,'${s}')">${s}</button>`
+  ).join('');
+  document.getElementById('related-grid').innerHTML = getRelatedProducts(product).map(productCardHTML).join('');
+  updateWishlistBtn();
+}
+});
+</script>
+</body>
+</html>

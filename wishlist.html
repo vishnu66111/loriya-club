@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Wishlist — Loriya Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+<div id="announce">FREE WORLDWIDE SHIPPING ON ORDERS OVER $250<button id="announce-close">×</button></div>
+
+<nav>
+  <div class="nav-left"><button class="shop-trigger" id="shop-trigger">Shop ▾</button></div>
+  <a href="loriya_club_clo.html" class="nav-logo">LORIYA CLUB</a>
+  <div class="nav-right">
+    <a href="wishlist.html" class="nav-icon-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg><span>Wishlist</span><span class="badge-count" id="wishlist-count">0</span></a>
+    <a href="account.html" class="nav-icon-btn"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span id="account-label">Account</span></a>
+    <button class="nav-icon-btn" onclick="openCart()"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span>Bag</span><span class="cart-count badge-count" id="cart-count">0</span></button>
+  </div>
+</nav>
+
+<div class="mega-menu" id="mega-menu">
+  <div class="mega-col"><h4>Shop</h4><a href="category.html?cat=all">All</a><a href="category.html?cat=tops">Tops</a><a href="category.html?cat=bottoms">Bottoms</a></div>
+  <div class="mega-col"><h4>Tops</h4><a href="category.html?cat=shirts">Shirts</a><a href="category.html?cat=hoodies">Hoodies</a></div>
+  <div class="mega-col"><h4>Bottoms</h4><a href="category.html?cat=trousers">Trousers</a><a href="category.html?cat=jeans">Jeans</a></div>
+  <div class="mega-col"><h4>More</h4><a href="category.html?cat=jackets">Jackets</a></div>
+  <div class="mega-col"><h4>Account</h4><a href="account.html">My Account</a></div>
+  <div class="mega-featured"><span>SS26</span><strong>Wishlist</strong><a class="mega-btn" href="category.html?cat=all">Continue Shopping</a></div>
+</div>
+
+<div class="cart-overlay" id="cart-overlay" onclick="overlayClick(event)">
+  <div class="cart-sidebar" onclick="event.stopPropagation()">
+    <div class="cart-header"><h3>Your Bag (<span id="cart-count-2">0</span>)</h3><button class="cart-close" onclick="closeCart()">×</button></div>
+    <div class="cart-body"><div class="cart-empty" id="cart-empty">Your bag is empty.</div><div class="cart-items" id="cart-items"></div></div>
+    <div class="cart-footer"><div class="cart-total"><span>Total</span><span id="cart-total">$0</span></div><button class="checkout-btn" onclick="goCheckout()">Proceed to Checkout</button></div>
+  </div>
+</div>
+
+<main class="page-main">
+  <div class="page-header">
+    <h1>My Wishlist</h1>
+    <p>Items you've saved for later</p>
+  </div>
+  <div class="product-grid" id="wishlist-grid"></div>
+</main>
+
+<footer><div class="footer-bottom" style="margin:0;padding:24px 60px;border:none;"><span>© 2026 Loriya Club</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/products.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+<script>
+ProductsReady.then(() => {
+const ids = Store.getWishlist();
+const items = ids.map(id => getProduct(id)).filter(Boolean);
+const grid = document.getElementById('wishlist-grid');
+if (!items.length) {
+  grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><h2>Your wishlist is empty</h2><p>Save items you love from any product page.</p><a href="category.html?cat=all" class="btn-primary" style="display:inline-block;width:auto;margin-top:24px;padding:14px 32px">Start Shopping</a></div>';
+} else {
+  grid.innerHTML = items.map(p => `
+    <div style="position:relative">
+      <button onclick="Store.toggleWishlist(${p.id});location.reload();" title="Remove from wishlist"
+        style="position:absolute;top:12px;right:12px;z-index:2;width:28px;height:28px;background:var(--white);border:.5px solid var(--border);border-radius:50%;font-size:16px;cursor:pointer">×</button>
+      ${productCardHTML(p)}
+    </div>
+  `).join('');
+}
+});
+</script>
+</body>
+</html>

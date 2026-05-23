@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Loriya Club — Mens Premium Streetwear</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+<div id="announce">
+  FREE WORLDWIDE SHIPPING ON ORDERS OVER $250
+  <button id="announce-close">×</button>
+</div>
+
+<nav>
+  <div class="nav-left">
+    <button class="shop-trigger" id="shop-trigger">Shop ▾</button>
+  </div>
+  <a href="loriya_club_clo.html" class="nav-logo">LORIYA CLUB</a>
+  <div class="nav-right">
+    <a href="wishlist.html" class="nav-icon-btn" title="Wishlist">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      <span>Wishlist</span>
+      <span class="badge-count" id="wishlist-count">0</span>
+    </a>
+    <a href="account.html" class="nav-icon-btn" title="Account">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span id="account-label">Account</span>
+    </a>
+    <button class="nav-icon-btn" onclick="openCart()">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span>Bag</span>
+      <span class="cart-count badge-count" id="cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<div class="mega-menu" id="mega-menu">
+  <div class="mega-col">
+    <h4>Shop</h4>
+    <a href="category.html?cat=all">All Products</a>
+    <a href="category.html?cat=tops">Tops</a>
+    <a href="category.html?cat=bottoms">Bottoms</a>
+    <a href="category.html?cat=outerwear">Outerwear</a>
+    <a href="category.html?cat=accessories">Accessories</a>
+  </div>
+  <div class="mega-col">
+    <h4>Tops</h4>
+    <a href="category.html?cat=shirts">Shirts</a>
+    <a href="category.html?cat=tshirts">T-Shirts</a>
+    <a href="category.html?cat=hoodies">Hoodies</a>
+    <a href="category.html?cat=sweatshirts">Sweatshirts</a>
+    <a href="category.html?cat=knitwear">Knitwear</a>
+  </div>
+  <div class="mega-col">
+    <h4>Bottoms</h4>
+    <a href="category.html?cat=jeans">Jeans</a>
+    <a href="category.html?cat=trousers">Trousers</a>
+    <a href="category.html?cat=shorts">Shorts</a>
+    <a href="category.html?cat=joggers">Joggers</a>
+  </div>
+  <div class="mega-col">
+    <h4>Outerwear</h4>
+    <a href="category.html?cat=jackets">Jackets</a>
+    <a href="category.html?cat=coats">Coats</a>
+    <a href="category.html?cat=gilets">Gilets</a>
+  </div>
+  <div class="mega-col">
+    <h4>More</h4>
+    <a href="category.html?cat=caps">Caps & Hats</a>
+    <a href="category.html?cat=bags">Bags</a>
+    <a href="category.html?cat=socks">Socks</a>
+    <a href="wishlist.html">Wishlist</a>
+    <a href="account.html">My Account</a>
+  </div>
+  <div class="mega-featured">
+    <span>SS26 Campaign</span>
+    <strong>Owners Collection</strong>
+    <a class="mega-btn" href="category.html?cat=shirts">Shop Shirts</a>
+  </div>
+</div>
+
+<div class="cart-overlay" id="cart-overlay" onclick="overlayClick(event)">
+  <div class="cart-sidebar" onclick="event.stopPropagation()">
+    <div class="cart-header">
+      <h3>Your Bag (<span id="cart-count-2">0</span>)</h3>
+      <button class="cart-close" onclick="closeCart()">×</button>
+    </div>
+    <div class="cart-body">
+      <div class="cart-empty" id="cart-empty">Your bag is empty.<br>Start shopping below.</div>
+      <div class="cart-items" id="cart-items"></div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total</span><span id="cart-total">$0</span></div>
+      <button class="checkout-btn" onclick="goCheckout()">Proceed to Checkout</button>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <img class="hero-img" src="assets/hero-banner.png" alt="Loriya Club SS26 — three models in shirts and trousers"/>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Now Live — SS26</p>
+    <h1 class="hero-title">Loriya Club<br>Owners Collection</h1>
+    <a href="category.html?cat=all" class="hero-btn">Shop Mens Collection</a>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Loriya Club SS26</span><span class="sep">✦</span>
+    <span>Premium Mens Streetwear</span><span class="sep">✦</span>
+    <span>Free Shipping Over $250</span><span class="sep">✦</span>
+    <span>New Arrivals Weekly</span><span class="sep">✦</span>
+    <span>Loriya Club SS26</span><span class="sep">✦</span>
+    <span>Premium Mens Streetwear</span><span class="sep">✦</span>
+    <span>Free Shipping Over $250</span><span class="sep">✦</span>
+    <span>New Arrivals Weekly</span><span class="sep">✦</span>
+  </div>
+</div>
+
+<section class="products-section" id="products">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Shop Mens</h2>
+      <a href="category.html?cat=all" class="view-all">View All</a>
+    </div>
+  </div>
+
+  <div class="scroll-block">
+    <div class="scroll-block-head"><h3>Browse Categories</h3></div>
+    <div class="h-scroll-wrap">
+      <div class="h-scroll cat-scroll" id="cat-scroll">
+        <a class="cat-pill active" href="category.html?cat=all">All</a>
+        <a class="cat-pill" href="category.html?cat=shirts">Shirts</a>
+        <a class="cat-pill" href="category.html?cat=tops">Tops</a>
+        <a class="cat-pill" href="category.html?cat=bottoms">Bottoms</a>
+        <a class="cat-pill" href="category.html?cat=jackets">Jackets</a>
+        <a class="cat-pill" href="category.html?cat=hoodies">Hoodies</a>
+        <a class="cat-pill" href="category.html?cat=trousers">Trousers</a>
+        <a class="cat-pill" href="category.html?cat=jeans">Jeans</a>
+        <a class="cat-pill" href="category.html?cat=tshirts">T-Shirts</a>
+        <a class="cat-pill" href="category.html?cat=sweatshirts">Sweatshirts</a>
+        <a class="cat-pill" href="category.html?cat=caps">Caps</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-block">
+    <div class="scroll-block-head">
+      <h3>New In — Mens</h3>
+      <div class="scroll-controls">
+        <button class="scroll-btn" id="new-prev" aria-label="Scroll left">‹</button>
+        <button class="scroll-btn" id="new-next" aria-label="Scroll right">›</button>
+      </div>
+    </div>
+    <div class="h-scroll-wrap">
+      <div class="h-scroll" id="new-in-scroll"></div>
+    </div>
+  </div>
+
+  <div class="scroll-block">
+    <div class="scroll-block-head">
+      <h3>All Products</h3>
+      <div class="scroll-controls">
+        <button class="scroll-btn" id="all-prev" aria-label="Scroll left">‹</button>
+        <button class="scroll-btn" id="all-next" aria-label="Scroll right">›</button>
+      </div>
+    </div>
+    <div class="h-scroll-wrap">
+      <div class="h-scroll" id="all-scroll"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <div class="brand-name">Loriya Club</div>
+    <p>Born from the streets. Built for those who move different. Premium mens streetwear without compromise.</p>
+  </div>
+  <div class="footer-col">
+    <h5>Shop</h5>
+    <a href="category.html?cat=all">New In</a>
+    <a href="category.html?cat=shirts">Shirts</a>
+    <a href="category.html?cat=trousers">Trousers</a>
+    <a href="category.html?cat=hoodies">Hoodies</a>
+  </div>
+  <div class="footer-col">
+    <h5>Help</h5>
+    <a href="account.html">My Account</a>
+    <a href="wishlist.html">Wishlist</a>
+    <a href="checkout.html">Checkout</a>
+  </div>
+  <div class="footer-col">
+    <h5>Company</h5>
+    <a href="#">About Us</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Loriya Club. All rights reserved.</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/products.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+<script>
+ProductsReady.then(() => {
+  const newItems = PRODUCTS.filter(p => p.isNew);
+  document.getElementById('new-in-scroll').innerHTML =
+    (newItems.length ? newItems : PRODUCTS.slice(0, 8)).map(productCardHTML).join('');
+  document.getElementById('all-scroll').innerHTML = PRODUCTS.map(productCardHTML).join('');
+  initHorizontalScroll('new-in-scroll', 'new-prev', 'new-next');
+  initHorizontalScroll('all-scroll', 'all-prev', 'all-next');
+  initHorizontalScroll('cat-scroll', null, null);
+});
+</script>
+</body>
+</html>

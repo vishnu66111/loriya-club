@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shop — Loriya Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+<div id="announce">
+  FREE WORLDWIDE SHIPPING ON ORDERS OVER $250
+  <button id="announce-close">×</button>
+</div>
+
+<nav>
+  <div class="nav-left"><button class="shop-trigger" id="shop-trigger">Shop ▾</button></div>
+  <a href="loriya_club_clo.html" class="nav-logo">LORIYA CLUB</a>
+  <div class="nav-right">
+    <a href="wishlist.html" class="nav-icon-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg><span>Wishlist</span><span class="badge-count" id="wishlist-count">0</span></a>
+    <a href="account.html" class="nav-icon-btn"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span id="account-label">Account</span></a>
+    <button class="nav-icon-btn" onclick="openCart()"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span>Bag</span><span class="cart-count badge-count" id="cart-count">0</span></button>
+  </div>
+</nav>
+
+<div class="mega-menu" id="mega-menu">
+  <div class="mega-col"><h4>Shop</h4><a href="category.html?cat=all">All Products</a><a href="category.html?cat=tops">Tops</a><a href="category.html?cat=bottoms">Bottoms</a><a href="category.html?cat=outerwear">Outerwear</a><a href="category.html?cat=accessories">Accessories</a></div>
+  <div class="mega-col"><h4>Tops</h4><a href="category.html?cat=shirts">Shirts</a><a href="category.html?cat=tshirts">T-Shirts</a><a href="category.html?cat=hoodies">Hoodies</a><a href="category.html?cat=sweatshirts">Sweatshirts</a><a href="category.html?cat=knitwear">Knitwear</a></div>
+  <div class="mega-col"><h4>Bottoms</h4><a href="category.html?cat=jeans">Jeans</a><a href="category.html?cat=trousers">Trousers</a><a href="category.html?cat=shorts">Shorts</a><a href="category.html?cat=joggers">Joggers</a></div>
+  <div class="mega-col"><h4>Outerwear</h4><a href="category.html?cat=jackets">Jackets</a><a href="category.html?cat=coats">Coats</a><a href="category.html?cat=gilets">Gilets</a></div>
+  <div class="mega-col"><h4>More</h4><a href="category.html?cat=caps">Caps</a><a href="wishlist.html">Wishlist</a><a href="account.html">Account</a></div>
+  <div class="mega-featured"><span>SS26</span><strong>Owners Collection</strong><a class="mega-btn" href="category.html?cat=shirts">Shop Shirts</a></div>
+</div>
+
+<div class="cart-overlay" id="cart-overlay" onclick="overlayClick(event)">
+  <div class="cart-sidebar" onclick="event.stopPropagation()">
+    <div class="cart-header"><h3>Your Bag (<span id="cart-count-2">0</span>)</h3><button class="cart-close" onclick="closeCart()">×</button></div>
+    <div class="cart-body"><div class="cart-empty" id="cart-empty">Your bag is empty.</div><div class="cart-items" id="cart-items"></div></div>
+    <div class="cart-footer"><div class="cart-total"><span>Total</span><span id="cart-total">$0</span></div><button class="checkout-btn" onclick="goCheckout()">Proceed to Checkout</button></div>
+  </div>
+</div>
+
+<main class="page-main">
+  <p class="breadcrumb"><a href="loriya_club_clo.html">Home</a> / <span id="breadcrumb-cat">Shop</span></p>
+  <div class="page-header">
+    <h1 id="page-title">Shop</h1>
+    <p id="page-count"></p>
+  </div>
+
+  <button type="button" class="filter-mobile-toggle" id="filter-toggle">Filters & Sort</button>
+
+  <div class="shop-layout">
+    <aside class="filter-panel" id="filter-panel">
+      <h3>Filter & Sort</h3>
+      <div class="filter-group">
+        <label for="filter-sort">Sort by</label>
+        <select id="filter-sort">
+          <option value="newest">Newest</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A–Z</option>
+          <option value="name-desc">Name: Z–A</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-price">Price range</label>
+        <select id="filter-price">
+          <option value="">All prices</option>
+          <option value="under100">Under $100</option>
+          <option value="100-200">$100 – $200</option>
+          <option value="200-300">$200 – $300</option>
+          <option value="over300">Over $300</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-show">Availability</label>
+        <select id="filter-show">
+          <option value="">All items</option>
+          <option value="new">New arrivals only</option>
+        </select>
+      </div>
+      <button type="button" class="filter-clear" id="filter-clear">Clear filters</button>
+    </aside>
+
+    <div class="shop-main">
+      <div class="cat-pills cat-pills--inline" id="cat-pills"></div>
+      <div class="shop-results-header">
+        <p id="results-text">Showing products</p>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-brand"><div class="brand-name">Loriya Club</div><p>Premium mens streetwear.</p></div>
+  <div class="footer-col"><h5>Shop</h5><a href="category.html?cat=shirts">Shirts</a><a href="category.html?cat=trousers">Trousers</a></div>
+  <div class="footer-col"><h5>Account</h5><a href="account.html">Sign In</a><a href="wishlist.html">Wishlist</a></div>
+  <div class="footer-col"><h5>Help</h5><a href="checkout.html">Checkout</a></div>
+  <div class="footer-bottom"><span>© 2026 Loriya Club</span></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/products.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+<script>
+ProductsReady.then(() => {
+const params = new URLSearchParams(location.search);
+const cat = params.get('cat') || 'all';
+const label = CATEGORY_LABELS[cat] || 'Collection';
+document.title = label + ' — Loriya Club';
+document.getElementById('page-title').textContent = label;
+document.getElementById('breadcrumb-cat').textContent = label;
+
+const pills = [
+  ['all','All'],['tops','Tops'],['bottoms','Bottoms'],['shirts','Shirts'],['tshirts','T-Shirts'],
+  ['hoodies','Hoodies'],['trousers','Trousers'],['jeans','Jeans'],['jackets','Jackets'],['caps','Caps']
+];
+document.getElementById('cat-pills').innerHTML = pills.map(([c, n]) =>
+  `<a class="cat-pill${c === cat ? ' active' : ''}" href="category.html?cat=${c}">${n}</a>`
+).join('');
+
+let baseItems = getProductsByCategory(cat);
+
+function getFilterOpts() {
+  return {
+    sort: document.getElementById('filter-sort').value,
+    priceRange: document.getElementById('filter-price').value,
+    newOnly: document.getElementById('filter-show').value === 'new'
+  };
+}
+
+function renderGrid() {
+  const filtered = filterAndSortProducts(baseItems, getFilterOpts());
+  const grid = document.getElementById('product-grid');
+  const countEl = document.getElementById('page-count');
+  const resultsEl = document.getElementById('results-text');
+  countEl.textContent = filtered.length + ' product' + (filtered.length !== 1 ? 's' : '');
+  const hasFilters = getFilterOpts().priceRange || getFilterOpts().newOnly ||
+    getFilterOpts().sort !== 'newest';
+  resultsEl.textContent = hasFilters
+    ? `Showing ${filtered.length} of ${baseItems.length} in ${label}`
+    : `${filtered.length} products in ${label}`;
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><h2>No matches</h2><p>Try adjusting your filters.</p><button type="button" class="filter-clear" style="margin:20px auto 0;display:block;max-width:200px" onclick="document.getElementById(\'filter-clear\').click()">Clear filters</button></div>';
+  } else {
+    grid.innerHTML = filtered.map(productCardHTML).join('');
+  }
+}
+
+['filter-sort', 'filter-price', 'filter-show'].forEach(id => {
+  document.getElementById(id).addEventListener('change', renderGrid);
+});
+
+document.getElementById('filter-clear').addEventListener('click', () => {
+  document.getElementById('filter-sort').value = 'newest';
+  document.getElementById('filter-price').value = '';
+  document.getElementById('filter-show').value = '';
+  renderGrid();
+});
+
+document.getElementById('filter-toggle').addEventListener('click', () => {
+  document.getElementById('filter-panel').classList.toggle('open');
+});
+
+renderGrid();
+});
+</script>
+</body>
+</html>
